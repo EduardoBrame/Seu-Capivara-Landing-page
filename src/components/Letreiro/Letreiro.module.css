@@ -1,0 +1,37 @@
+.letreiro {
+  overflow: hidden;
+  padding-block: var(--espaco-2);
+  background: var(--verde-mata);
+  color: var(--papel);
+  font-size: clamp(1.1rem, 0.9rem + 1vw, 1.75rem);
+}
+
+.faixa {
+  display: flex;
+  width: max-content;
+  animation: rolar 30s linear infinite;
+}
+
+.grupo {
+  display: flex;
+  list-style: none;
+  padding: 0;
+}
+
+.grupo li {
+  white-space: nowrap;
+  padding-inline: var(--espaco-3);
+}
+
+.grupo li::after {
+  content: '✦';
+  margin-left: var(--espaco-3);
+  color: var(--verde-broto);
+}
+
+/* Dois grupos iguais: andar 50% emenda o fim com o começo sem pulo */
+@keyframes rolar {
+  to {
+    transform: translateX(-50%);
+  }
+}

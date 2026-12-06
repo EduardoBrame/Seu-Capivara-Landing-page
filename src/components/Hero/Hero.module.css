@@ -1,12 +1,81 @@
-.hero {
-    width: 100%;
-    max-width: 100%;
-    /*position: relative;*/
-    overflow: hidden;
-    max-height: 100svh;
-    height: 100svh;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    background-color: var(--color-bg-primary);
+.fundo {
+  padding: var(--espaco-2);
+  background: var(--verde-mata);
+}
+
+.cartao {
+  max-width: 1400px;
+  margin-inline: auto;
+  padding: var(--espaco-3) var(--espaco-2) var(--espaco-4);
+  background: var(--papel) url('../../assets/papel.webp') center / cover;
+  border-radius: var(--raio);
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-4);
+  text-align: center;
+}
+
+.titulo {
+  font-family: var(--fonte-display);
+  font-weight: 400;
+  font-size: var(--texto-hero);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--verde-mata);
+}
+
+.seu {
+  display: block;
+  color: var(--verde-broto);
+  /* sombra verde, como no Figma: o broto claro só aparece em título grande */
+  text-shadow: 0.04em 0.04em 0 var(--verde-mata);
+}
+
+.saudacao {
+  font-size: clamp(1.1rem, 1rem + 0.6vw, 1.5rem);
+}
+
+/* A capivara atravessa o hero da direita para a esquerda, em loop infinito
+   (mesmo ritmo do site original: mais rápida no celular, mais calma no desktop). */
+.trilha {
+  width: 100%;
+  overflow: hidden;
+}
+
+.mascote {
+  width: clamp(220px, 30vw, 520px);
+  animation: andar 3.5s linear infinite;
+}
+
+@media (min-width: 1024px) {
+  .mascote {
+    animation-duration: 5s;
+  }
+}
+
+@keyframes andar {
+  from {
+    transform: translateX(100vw);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascote {
+    margin-inline: auto;
+  }
+}
+
+.letrinhas {
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  color: #55554b;
 }

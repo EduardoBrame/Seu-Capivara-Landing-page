@@ -1,22 +1,13 @@
-/// <reference types="vitest/config" />
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
-const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url))
-
+// base = nome do repositório, porque o GitHub Pages publica em /<repo>/
 export default defineConfig({
   plugins: [react()],
-  base: '/Seu-Capivara-Landing-page',
+  base: '/Seu-Capivara-Landing-page/',
   test: {
-    globals: true,
     environment: 'jsdom',
-    setupFiles: './vitest.setup.js'
+    globals: true,
+    setupFiles: './src/test/setup.js',
   },
-  resolve: {
-    alias: {
-      '@': path.resolve(dirname, './src')
-    }
-  }
 })
