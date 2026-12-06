@@ -1,363 +1,151 @@
-@import url('https://fonts.googleapis.com/css?family=Tiro+Devanagari+Sanskrit:regular,italic&display=swap');
-@import url('https://fonts.googleapis.com/css?family=Titan+One:regular&display=swap');
-
+/* ==========================================================
+   Seu Capivara · tokens e estilos globais
+   Cores e fontes vêm do Figma (Case · Seu Capivara).
+   ========================================================== */
 :root {
-  /* ========================================
-     CORES / COLORS
-     ======================================== */
+  /* Cores */
+  --verde-mata: #006828;
+  --verde-mata-escuro: #004d1d;
+  --papel: #efeedf;
+  --papel-claro: #f7f6ec;
+  --verde-broto: #a2d977;
+  --verde-broto-claro: #dcefc9;
+  --grafite: #2e2e2e;
+  --rosa-capivara: #d69a86;
+  --rosa-claro: #f4dad1;
+  --areia: #e6e2c8;
+  --ambar: #f2b705;
+  --erro: #a61b1b;
 
-  /* Color/brand */
-  --color-primary-dark: #006828;
-  --color-primary-light: #A1D676;
-  --color-secondary: #F1F0DF;
+  /* Fontes */
+  --fonte-display: 'Titan One', system-ui, sans-serif;
+  --fonte-texto: 'Tiro Devanagari Marathi', Georgia, serif;
+  --fonte-ui: 'Inter', system-ui, sans-serif;
 
-  /* Color/background */
-  --color-bg-primary: #006828;
-  --color-bg-secondary: #EFEEDF;
+  /* Tamanhos fluidos: crescem com a tela, sem uma media query por aparelho */
+  --texto-hero: clamp(3.75rem, 2rem + 9vw, 10.6rem);
+  --texto-h2: clamp(2.25rem, 1.2rem + 4.5vw, 5.5rem);
+  --texto-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --texto-corpo: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
 
-  /* Color/text/display */
-  --color-text-display-primary-light: #A1D676;
-  --color-text-display-secondary: #EAEBC5;
-  --color-text-display-primary-dark: #006828;
-
-  /* Color/text/paragraph */
-  --color-text-paragraph-light: #F5F5F5;
-  --color-text-paragraph-dark: #2E2E2E;
-
-
-  /* ========================================
-     TIPOGRAFIA / TYPOGRAPHY
-     ======================================== */
-
-  /* Font Families */
-  --font-display: 'Titan One', cursive;
-  --font-body: 'Tiro Devanagari Marathi', serif;
-
-
-  /* ========================================
-     HERO HEADING
-     ======================================== */
-
-  /* Hero Heading - Desktop */
-  --hero-heading-desktop-size: 182.3px;
-  --hero-heading-desktop-line-height: 90%;
-  --hero-heading-desktop-letter-spacing: -4px;
-
-  /* Hero Heading - Tablet */
-  --hero-heading-tablet-size: 121.5px;
-  --hero-heading-tablet-line-height: 90%;
-  --hero-heading-tablet-letter-spacing: -3px;
-
-  /* Hero Heading - Mobile */
-  --hero-heading-mobile-size: 80px;
-  --hero-heading-mobile-line-height: 90%;
-  --hero-heading-mobile-letter-spacing: -2.5px;
-
-
-  /* ========================================
-     MARKETING HEADING H1
-     ======================================== */
-
-  /* Marketing H1 - Desktop */
-  --marketing-h1-desktop-size: 120px;
-  --marketing-h1-desktop-line-height: 109%;
-  --marketing-h1-desktop-letter-spacing: -3px;
-
-  /* Marketing H1 - Tablet */
-  --marketing-h1-tablet-size: 88px;
-  --marketing-h1-tablet-line-height: 109%;
-  --marketing-h1-tablet-letter-spacing: -3px;
-
-  /* Marketing H1 - Mobile */
-  --marketing-h1-mobile-size: 52px;
-  --marketing-h1-mobile-line-height: 90%;
-  --marketing-h1-mobile-letter-spacing: -2px;
-
-
-  /* ========================================
-     MARKETING HEADING H2
-     ======================================== */
-
-  /* Marketing H2 - Desktop */
-  --marketing-h2-desktop-size: 88px;
-  --marketing-h2-desktop-line-height: 120%;
-  --marketing-h2-desktop-letter-spacing: -1px;
-
-  /* Marketing H2 - Tablet */
-  --marketing-h2-tablet-size: 64px;
-  --marketing-h2-tablet-line-height: 139%;
-  --marketing-h2-tablet-letter-spacing: -2.5px;
-
-  /* Marketing H2 - Mobile */
-  --marketing-h2-mobile-size: 40px;
-  --marketing-h2-mobile-line-height: 152%;
-  --marketing-h2-mobile-letter-spacing: -1px;
-
-
-  /* ========================================
-     PARAGRAPH FONTS
-     ======================================== */
-
-  /* Paragraph - Ultra Large */
-  --paragraph-ultra-large-size: 64px;
-  --paragraph-ultra-large-line-height: 85%;
-  --paragraph-ultra-large-letter-spacing: 1%;
-
-  /* Paragraph - Large */
-  --paragraph-large-size: 54px;
-  --paragraph-large-line-height: 72%;
-  --paragraph-large-letter-spacing: 1%;
-
-  /* Paragraph - Medium */
-  --paragraph-medium-size: 36px;
-  --paragraph-medium-line-height: 100%;
-  --paragraph-medium-letter-spacing: 1%;
-
-  /* Paragraph - Little */
-  --paragraph-little-size: 24px;
-  --paragraph-little-line-height: 32%;
-  --paragraph-little-letter-spacing: -4px;
-
-  /* Paragraph - Default */
-  --paragraph-default-size: 16px;
-  --paragraph-default-line-height: 21%;
-  --paragraph-default-letter-spacing: -1px;
-
-/*  Paragraph animation devices*/
-  --paragraph-animation-fontsize-mobile: 24px;
-  --paragraph-animation-fontsize-tablet: 28px;
-  --paragraph-animation-fontsize-desktop: 24px;
+  /* Espaços e formas */
+  --espaco-1: 0.5rem;
+  --espaco-2: 1rem;
+  --espaco-3: 1.5rem;
+  --espaco-4: 2.5rem;
+  --espaco-5: clamp(3rem, 2rem + 4vw, 6rem);
+  --raio: 24px;
+  --raio-pilula: 999px;
+  --largura-max: 1200px;
 }
 
-
-/* ========================================
-   CLASSES UTILITÁRIAS / UTILITY CLASSES
-   ======================================== */
-
-/* Hero Heading Classes */
-.heroHeadingDesktop {
-  font-family: var(--font-display);
-  font-size: var(--hero-heading-desktop-size);
-  line-height: var(--hero-heading-desktop-line-height);
-  letter-spacing: var(--hero-heading-desktop-letter-spacing);
-  font-weight: 400;
-  text-transform: uppercase;
-}
-
-.heroHeadingTablet {
-  font-family: var(--font-display);
-  font-size: var(--hero-heading-tablet-size);
-  line-height: var(--hero-heading-tablet-line-height);
-  letter-spacing: var(--hero-heading-tablet-letter-spacing);
-  font-weight: 400;
-  text-transform: uppercase;
-}
-
-.heroHeadingMobile {
-  font-family: var(--font-display);
-  font-size: var(--hero-heading-mobile-size);
-  line-height: var(--hero-heading-mobile-line-height);
-  letter-spacing: var(--hero-heading-mobile-letter-spacing);
-  font-weight: 400;
-  text-transform: uppercase;
-}
-
-
-/* Marketing H1 Classes */
-.marketing-heading-h1-desktop {
-  font-family: var(--font-display);
-  font-size: var(--marketing-h1-desktop-size);
-  line-height: var(--marketing-h1-desktop-line-height);
-  letter-spacing: var(--marketing-h1-desktop-letter-spacing);
-  font-weight: 400;
-  text-transform: uppercase;
-  text-decoration: underline;
-}
-
-.marketing-heading-h1-tablet {
-  font-family: var(--font-display);
-  font-size: var(--marketing-h1-tablet-size);
-  line-height: var(--marketing-h1-tablet-line-height);
-  letter-spacing: var(--marketing-h1-tablet-letter-spacing);
-  font-weight: 400;
-  text-transform: uppercase;
-  text-decoration: underline;
-}
-
-.marketing-heading-h1-mobile {
-
-  font-family: var(--font-display);
-  font-size: var(--marketing-h1-mobile-size);
-  line-height: var(--marketing-h1-mobile-line-height);
-  letter-spacing: var(--marketing-h1-mobile-letter-spacing);
-  font-weight: 400;
-  text-transform: uppercase;
-  text-decoration: underline;
-}
-
-
-/* Marketing H2 Classes */
-.marketing-heading-h2-mobile {
-  font-family: var(--font-display);
-  font-size: var(--marketing-h2-mobile-size);
-  line-height: var(--marketing-h2-mobile-line-height);
-  letter-spacing: var(--marketing-h2-mobile-letter-spacing);
-  font-weight: 400;
-  text-transform: uppercase;
-}
-
-.marketing-heading-h2-desktop {
-  font-family: var(--font-display);
-  font-size: var(--marketing-h2-desktop-size);
-  line-height: var(--marketing-h2-desktop-line-height);
-  letter-spacing: var(--marketing-h2-desktop-letter-spacing);
-  font-weight: 400;
-  text-transform: uppercase;
-}
-
-.marketing-heading-h2-tablet {
-  font-family: var(--font-display);
-  font-size: var(--marketing-h2-tablet-size);
-  line-height: var(--marketing-h2-tablet-line-height);
-  letter-spacing: var(--marketing-h2-tablet-letter-spacing);
-  font-weight: 400;
-  text-transform: uppercase;
-}
-
-/*Começo da animação de typing*/
-
-.DivAnimacaoTextoDigitando{
-  height: 10vh;
-  text-align: center;
-  font-size: var(--paragraph-animation-fontsize-mobile);
-  font-family: var(--font-body), Arial, Helvetica, sans-serif;
-}
-
-.AnimacaoTextoDigitando{
-  color: var(--color-text-paragraph-dark);
-  /*font-family: var(--font-body), Arial, Helvetica, sans-serif;*/
-  letter-spacing: var(--paragraph-default-letter-spacing);
-  font-size: inherit;
-  line-height: 100%;
-  text-align: inherit;
-  display: inline-block;
-}
-
-@media screen and (min-width: 767px) and (max-width: 1024px) {
-  .DivAnimacaoTextoDigitando {
-    font-size: var(--paragraph-animation-fontsize-tablet);
-  }
-}
-
-@media screen and (min-width: 1024px){
-  .DivAnimacaoTextoDigitando {
-    font-size: 40px;
-    height: 15vh;
-  }
-}
-
-.MarketingAnimacaoText{
-  color: var(--color-text-paragraph-light) ;
-}
-
-@media screen and (min-width: 320px) and (max-width: 375px) {
-  .MarketingAnimacaoText{
-    color: var(--color-text-paragraph-light);
-    font-size: 20px;
-    margin: 48px 0 24px 0 ;
-  }
-}
-
-@media screen and (min-width: 376px) and (max-width: 427px) {
-  .MarketingAnimacaoText{
-    color: var(--color-text-paragraph-light);
-    margin: 48px 0 -36px 0 ;
-  }
-}
-
-@media screen and (min-width: 428px) {
-  .MarketingAnimacaoText{
-    color: var(--color-text-paragraph-light);
-    margin: 64px 0 -48px 0 ;
-    font-size: 28px;
-  }
-}
-
-@media screen and (min-width: 767px) and (max-width: 1023px) {
-  .MarketingAnimacaoText{
-    color: var(--color-text-paragraph-light);
-    margin: 64px 0 -48px 0 ;
-    font-size: 24px;
-  }
-}
-
-@media screen and (min-width: 1024px) and (max-width: 1441px) {
-  .MarketingAnimacaoText{
-    color: var(--color-text-paragraph-light);
-    /*margin: 24px 0 24px 0 ;*/
-    font-size: 28px;
-  }
-}
-
-@media screen and (min-width: 1442px) {
-  .MarketingAnimacaoText{
-    color: var(--color-text-paragraph-light);
-    font-size: 32px;
-  }
-}
-
-
-/*Fim da animação*/
-
-/* Paragraph Classes */
-.paragraph-ultra-large {
-  font-family: var(--font-body);
-  font-size: var(--paragraph-ultra-large-size);
-  line-height: var(--paragraph-ultra-large-line-height);
-  letter-spacing: var(--paragraph-ultra-large-letter-spacing);
-  font-weight: 400;
-}
-
-.paragraph-large {
-  font-family: var(--font-body);
-  font-size: var(--paragraph-large-size);
-  line-height: var(--paragraph-large-line-height);
-  letter-spacing: var(--paragraph-large-letter-spacing);
-  font-weight: 400;
-}
-
-.paragraph-medium {
-  font-family: var(--font-body);
-  font-size: var(--paragraph-medium-size);
-  line-height: var(--paragraph-medium-line-height);
-  letter-spacing: var(--paragraph-medium-letter-spacing);
-  font-weight: 400;
-}
-
-.paragraph-little {
-  font-family: var(--font-body);
-  font-size: var(--paragraph-little-size);
-  line-height: var(--paragraph-little-line-height);
-  letter-spacing: var(--paragraph-little-letter-spacing);
-  font-weight: 400;
-}
-
-.paragraph-default {
-  font-family: var(--font-body);
-  font-size: var(--paragraph-default-size);
-  line-height: var(--paragraph-default-line-height);
-  letter-spacing: var(--paragraph-default-letter-spacing);
-  font-weight: 400;
-}
-/*Começa a baixo*/
-
-*{
-  margin: 0;
-  padding: 0;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-body{
-  max-width: 100vw;
-  overflow-x: hidden;
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--verde-mata);
+  color: var(--grafite);
+  font-family: var(--fonte-texto);
+  font-size: var(--texto-corpo);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* Foco visível e consistente (âmbar, como no Figma) */
+:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 3px;
+}
+
+.pagina {
+  overflow-x: clip;
+}
+
+.pular-link {
+  position: absolute;
+  left: var(--espaco-2);
+  top: -100px;
+  z-index: 100;
+  padding: var(--espaco-1) var(--espaco-2);
+  background: var(--papel);
+  color: var(--verde-mata);
+  font-family: var(--fonte-ui);
+  border-radius: var(--raio-pilula);
+}
+
+.pular-link:focus {
+  top: var(--espaco-2);
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Botão principal (componente "Ver as capivaras" do Figma) */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--espaco-3);
+  border: 2px solid transparent;
+  border-radius: var(--raio-pilula);
+  background: var(--verde-mata);
+  color: var(--papel);
+  font-family: var(--fonte-ui);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.botao:hover {
+  background: var(--verde-mata-escuro);
+  text-decoration: underline;
+}
+
+.botao:disabled {
+  background: #d3d0bd;
+  color: #6b6a5e;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+/* Quem pede menos movimento no sistema recebe a página parada */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

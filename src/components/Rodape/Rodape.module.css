@@ -1,0 +1,43 @@
+.rodape {
+  padding: var(--espaco-4) var(--espaco-2) var(--espaco-3);
+  background: var(--verde-mata);
+  color: var(--papel);
+  font-family: var(--fonte-ui);
+}
+
+.redes {
+  display: flex;
+  justify-content: center;
+  gap: var(--espaco-3);
+  padding: 0;
+  list-style: none;
+}
+
+/* "Bolhas" do original, agora com texto legível (contraste corrigido) */
+.redes a {
+  display: grid;
+  place-items: center;
+  width: clamp(72px, 10vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--papel);
+  color: var(--grafite);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.redes a:hover {
+  transform: translateY(-4px);
+  text-decoration: underline;
+}
+
+.creditos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espaco-1);
+  max-width: var(--largura-max);
+  margin: var(--espaco-4) auto 0;
+  font-size: 0.8rem;
+}

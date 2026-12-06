@@ -1,40 +1,34 @@
-import './App.css';
-import Hero from "./components/Hero/Hero.jsx";
-import Marketing from "./components/Marketing/Marketing.jsx";
-import Footer from "./components/Footer/Footer.jsx";
-import Item from "./components/Item/Item.jsx";
+import { useState } from 'react'
+import { produtos } from './data/produtos.js'
+import { SacolaProvider } from './context/SacolaContext.jsx'
+import Cabecalho from './components/Cabecalho/Cabecalho.jsx'
+import Hero from './components/Hero/Hero.jsx'
+import Letreiro from './components/Letreiro/Letreiro.jsx'
+import Manifesto from './components/Manifesto/Manifesto.jsx'
+import Vitrine from './components/Vitrine/Vitrine.jsx'
+import Sacola from './components/Sacola/Sacola.jsx'
+import Rodape from './components/Rodape/Rodape.jsx'
 
-// Dados para o Footer com links de imagens reais e links funcionais
-const mySocialLinks = [
-    {
-        // Usando a API do Simple Icons para o logo do GitHub
-        imageUrl: 'https://cdn.simpleicons.org/github/black',
-        link: 'https://github.com/Mindoim',
-        altText: 'Perfil no GitHub'
-    },
-    {
-        // Usando a API do Simple Icons para o logo do Behance
-        imageUrl: 'https://cdn.simpleicons.org/behance/black',
-        link: 'https://www.behance.net/eduardogalicia3',
-        altText: 'Portfólio no Behance'
-    },
-    {
-        // Usando a API do Simple Icons para o logo do LinkedIn
-        imageUrl: 'https://www.svgrepo.com/show/110227/linkedin-big-logo.svg',
-        link: 'https://www.linkedin.com/in/eduardo-galiciani-80b464249/',
-        altText: 'Perfil no LinkedIn'
-    },
-];
+export default function App() {
+  const [sacolaAberta, setSacolaAberta] = useState(false)
 
-function App() {
-    return (
-        <>
-            <Hero />
-            <Marketing />
-            <Item />
-            <Footer socialLinks={mySocialLinks} />
-        </>
-    )
+  return (
+    <SacolaProvider produtos={produtos}>
+      <a className="pular-link" href="#conteudo">
+        Pular para o conteúdo
+      </a>
+      <div className="pagina">
+        <Hero>
+          <Cabecalho onAbrirSacola={() => setSacolaAberta(true)} />
+        </Hero>
+        <main id="conteudo">
+          <Letreiro texto="A maior loja de capivara do mundo" />
+          <Manifesto />
+          <Vitrine produtos={produtos} onAdicionou={() => setSacolaAberta(true)} />
+        </main>
+        <Rodape />
+      </div>
+      <Sacola aberta={sacolaAberta} onFechar={() => setSacolaAberta(false)} />
+    </SacolaProvider>
+  )
 }
-
-export default App;

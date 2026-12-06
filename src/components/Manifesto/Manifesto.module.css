@@ -1,0 +1,49 @@
+.manifesto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-3);
+  padding: var(--espaco-5) var(--espaco-2) calc(var(--espaco-5) + 3rem);
+  background: var(--verde-mata);
+  color: var(--papel);
+  text-align: center;
+}
+
+.sussurro {
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.35rem);
+}
+
+.titulo {
+  max-width: 16ch;
+  font-family: var(--fonte-display);
+  font-weight: 400;
+  font-size: var(--texto-h2);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.nome {
+  display: block;
+  color: var(--verde-broto);
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+
+/* A cabeça balança, como no original */
+.cabeca {
+  width: clamp(110px, 12vw, 170px);
+}
+
+/* "Aba" de papel que encaixa na seção de produtos */
+.aba {
+  position: absolute;
+  bottom: 0;
+  left: max(var(--espaco-2), calc((100% - var(--largura-max)) / 2));
+  padding: var(--espaco-2) var(--espaco-3) var(--espaco-1);
+  background: var(--papel);
+  color: var(--verde-mata);
+  border-radius: 16px 16px 0 0;
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+}

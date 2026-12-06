@@ -1,18 +1,28 @@
+import capivaraAndando from '../../assets/capivara.gif'
 import styles from './Hero.module.css'
-import ContainerPrincipalHero from "./ContainerPrincipalHero/ContainerPrincipalHero.jsx";
-import Menu from "../menu/Menu.jsx";
-import ContainerMarketingAnimacao from "./ContainerMarketingAnimacao/ContainerMarketingAnimacao.jsx";
-import CapivaraAnimacao from "../CapivaraAnimacao/CapivaraAnimacao.jsx";
 
-const Hero = () => {
-    return (
-        <div className={styles.hero}>
-            <Menu></Menu>
-            <ContainerPrincipalHero />
-            <CapivaraAnimacao/>
-            <ContainerMarketingAnimacao></ContainerMarketingAnimacao>
+// O cabeçalho entra como children para ficar dentro do "cartão de papel".
+export default function Hero({ children }) {
+  return (
+    <div className={styles.fundo} id="topo">
+      <div className={styles.cartao}>
+        {children}
+        <div className={styles.conteudo}>
+          <h1 className={styles.titulo}>
+            <span className={styles.seu}>Seu</span> Capivara
+          </h1>
+          <p className={styles.saudacao}>(Seja bem-vindo!)</p>
+          <div className={styles.trilha} aria-hidden="true">
+            <img src={capivaraAndando} alt="" className={styles.mascote} width="270" height="90" />
+          </div>
+          <a className="botao" href="#produtos">
+            Ver as capivaras
+          </a>
+          <p className={styles.letrinhas}>
+            Frete para todo o Brasil · troca em 30 dias
+          </p>
         </div>
-    )
+      </div>
+    </div>
+  )
 }
-
-export default Hero;

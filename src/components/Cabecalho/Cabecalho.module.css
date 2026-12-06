@@ -1,0 +1,79 @@
+.cabecalho {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  padding: 0.25rem var(--espaco-2);
+  background: var(--verde-mata);
+  border-radius: var(--raio-pilula);
+}
+
+.menu a {
+  color: var(--papel);
+  font-family: var(--fonte-ui);
+  font-size: 0.9rem;
+  text-decoration: none;
+  padding: 0.75rem 0.25rem;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+.marca img {
+  width: 40px;
+  height: 40px;
+  background: var(--papel);
+  border-radius: 50%;
+  padding: 4px;
+}
+
+.sacola {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 var(--espaco-2);
+  border: 2px solid var(--verde-mata);
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--verde-mata);
+  font-family: var(--fonte-ui);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contador {
+  display: grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--raio-pilula);
+  background: var(--verde-mata);
+  color: var(--papel);
+  font-size: 0.8rem;
+}
+
+/* No celular o botão da sacola desce para não espremer o menu */
+@media (max-width: 600px) {
+  .cabecalho {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espaco-1);
+  }
+
+  .sacola {
+    position: static;
+    translate: none;
+  }
+}

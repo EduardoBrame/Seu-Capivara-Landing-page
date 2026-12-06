@@ -1,0 +1,130 @@
+.vitrine {
+  padding: var(--espaco-5) var(--espaco-2);
+  background: var(--papel);
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  max-width: var(--largura-max);
+  margin: 0 auto var(--espaco-4);
+}
+
+.titulo {
+  font-family: var(--fonte-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  line-height: 1.05;
+  color: var(--verde-mata);
+  max-width: 18ch;
+}
+
+.sticker {
+  width: clamp(80px, 10vw, 120px);
+  height: auto;
+}
+
+.lista {
+  display: grid;
+  gap: var(--espaco-5);
+  max-width: var(--largura-max);
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* Celular: imagem primeiro, texto embaixo (cartões empilhados) */
+.cartao {
+  display: grid;
+  gap: var(--espaco-3);
+  align-items: center;
+}
+
+.imagem {
+  order: -1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  padding: var(--espaco-4) var(--espaco-3);
+  border-radius: var(--raio);
+  /* "parede" clara, como numa foto de produto de loja */
+  background: linear-gradient(#f7f6ec 72%, #e6e2c8 72%);
+}
+
+.lista > li:nth-child(4n + 2) .imagem {
+  background: linear-gradient(#f4ece4 72%, #e9d8cc 72%);
+}
+
+.lista > li:nth-child(4n + 3) .imagem {
+  background: linear-gradient(#eef4e6 72%, #d8e6c8 72%);
+}
+
+.credito {
+  position: absolute;
+  right: var(--espaco-2);
+  bottom: var(--espaco-1);
+  font-family: var(--fonte-ui);
+  font-size: 0.7rem;
+  color: #55554b;
+}
+
+.credito a {
+  color: inherit;
+}
+
+.selo {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--raio-pilula);
+  background: var(--verde-broto);
+  color: var(--grafite);
+  font-family: var(--fonte-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.nome {
+  margin-top: var(--espaco-1);
+  font-weight: 400;
+  font-size: var(--texto-h3);
+  line-height: 1.15;
+}
+
+.descricao {
+  margin-top: var(--espaco-1);
+  max-width: 45ch;
+}
+
+.compra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-2);
+}
+
+.preco {
+  font-family: var(--fonte-display);
+  font-size: 1.5rem;
+  color: var(--verde-mata);
+}
+
+/* Tablet em diante: duas colunas, alternando o lado da imagem */
+@media (min-width: 768px) {
+  .cartao {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espaco-4);
+  }
+
+  .imagem {
+    order: 0;
+  }
+
+  .lista > li:nth-child(even) .imagem {
+    order: -1;
+  }
+}
