@@ -10,7 +10,7 @@ Landing page de uma loja fictícia de produtos de capivara. Projeto autoral de e
 1. Hero em "cartão de papel" com a capivara andando da direita para a esquerda, em loop.
 2. Letreiro que rola sozinho ("A maior loja de capivara do mundo").
 3. Manifesto da marca com a capivara girando.
-4. Vitrine com 4 produtos (quadro, pôster, calendário e postais), cada um montado só com CSS em cima de uma foto real.
+4. Vitrine com 4 produtos (camiseta, ecobag, caneca e pôster) com as montagens do Figma: estampa do Seu Capivara aplicada em foto de produto.
 5. Sacola lateral: adicionar e remover itens, CEP com máscara e validação, frete, total e estado vazio.
 
 ## Stack e decisões
@@ -45,6 +45,6 @@ src/
 
 ## Créditos
 
-1. Fotos dos produtos: Unsplash (Brian McGowan, Anna Roberts, Jaime Dantas e Hoyoun Lee), licença Unsplash.
+1. Imagens dos produtos: montagens feitas no Figma (estampa do Seu Capivara aplicada em fotos de produto), uso ilustrativo.
 2. Stickers animados: GIPHY.
 3. Loja e preços são fictícios: nada é vendido.

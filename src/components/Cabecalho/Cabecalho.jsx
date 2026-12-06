@@ -1,5 +1,5 @@
 import { useSacola } from '../../context/SacolaContext.jsx'
-import cabeca from '../../assets/capivara-cabeca.png'
+import cabeca from '../../assets/logo-capivara.png'
 import styles from './Cabecalho.module.css'
 
 export default function Cabecalho({ onAbrirSacola }) {
@@ -10,7 +10,7 @@ export default function Cabecalho({ onAbrirSacola }) {
       <nav className={styles.menu} aria-label="Principal">
         <a href="#sobre">Sobre nós</a>
         <a href="#topo" className={styles.marca} aria-label="Seu Capivara, voltar ao início">
-          <img src={cabeca} alt="" width="40" height="40" />
+          <img src={cabeca} alt="" width="56" height="56" />
         </a>
         <a href="#produtos">Visite a loja</a>
       </nav>

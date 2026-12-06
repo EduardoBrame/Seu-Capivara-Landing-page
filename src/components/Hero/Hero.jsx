@@ -19,7 +19,7 @@ export default function Hero({ children }) {
             Ver as capivaras
           </a>
           <p className={styles.letrinhas}>
-            Frete para todo o Brasil · troca em 30 dias
+            Frete para todo o Brasil · troca em 30 dias · parcelamento em até 3x
           </p>
         </div>
       </div>

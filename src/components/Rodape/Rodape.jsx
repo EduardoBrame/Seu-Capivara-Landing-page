@@ -1,7 +1,7 @@
 import styles from './Rodape.module.css'
 
 const redes = [
-  { nome: 'GitHub', url: 'https://github.com/EduardoBrame' },
+  { nome: 'Github', url: 'https://github.com/EduardoBrame' },
   { nome: 'Behance', url: 'https://www.behance.net/eduardogalicia3' },
   { nome: 'LinkedIn', url: 'https://www.linkedin.com/in/eduardo-galiciani-80b464249/' },
 ]
@@ -20,8 +20,8 @@ export default function Rodape() {
         ))}
       </ul>
       <div className={styles.creditos}>
-        <p>Loja fictícia · projeto de estudo de Eduardo Bramé</p>
-        <p>Fotos: Unsplash · stickers: GIPHY · design no Figma, código em React + Vite</p>
+        <p>Site fictício · projeto de estudo</p>
+        <p>Feito por Eduardo Bramé</p>
       </div>
     </footer>
   )

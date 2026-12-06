@@ -1,6 +1,5 @@
 import { useSacola } from '../../context/SacolaContext.jsx'
 import { formatarPreco } from '../../data/produtos.js'
-import ProdutoMockup from './ProdutoMockup.jsx'
 import styles from './Vitrine.module.css'
 
 export default function CartaoProduto({ produto, onAdicionou }) {
@@ -27,16 +26,15 @@ export default function CartaoProduto({ produto, onAdicionou }) {
           </button>
         </div>
       </div>
-      <figure className={styles.imagem}>
-        <ProdutoMockup produto={produto} />
-        <figcaption className={styles.credito}>
-          Foto:{' '}
-          <a href={produto.credito.url} target="_blank" rel="noreferrer">
-            {produto.credito.autor}
-          </a>{' '}
-          / Unsplash
-        </figcaption>
-      </figure>
+      <img
+        className={styles.imagem}
+        src={produto.foto}
+        alt={produto.alt}
+        loading="lazy"
+        decoding="async"
+        width="460"
+        height="460"
+      />
     </article>
   )
 }
